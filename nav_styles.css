@@ -1,0 +1,108 @@
+/* Сброс размеров и базовые стили */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Montserrat, sans-serif;
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Контейнер навигации */
+.nav-container {
+  background: #ffffff;
+  padding: 24px 36px;
+  border-radius: 40px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+
+/* Список меню */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 40px;
+}
+
+/* Элементы списка скрыты до анимации */
+.nav-list li {
+  position: relative;
+  opacity: 0;
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+/* Задержка для последовательного появления */
+.nav-list li:nth-child(1) { animation-delay: 0.15s; }
+.nav-list li:nth-child(2) { animation-delay: 0.35s; }
+.nav-list li:nth-child(3) { animation-delay: 0.55s; }
+.nav-list li:nth-child(4) { animation-delay: 0.75s; }
+
+/* Ссылки меню */
+.nav-list a {
+  color: #2c3e50;
+  position: relative;
+  font-weight: 600;
+  transition: color 0.4s ease;
+}
+
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(to right, #6a11cb, #2575fc);
+  transition: width 0.3s ease;
+}
+
+/* Изменение цвета при наведении */
+.nav-list a:hover {
+  color: #2575fc;
+}
+
+
+/* Эффект нажатия */
+.nav-list a:active {
+  transform: scale(0.97);
+}
+
+.nav-list a:hover::after {
+  width: 100%;
+}
+
+/* Подчёркивание создаётся с помощью псевдоэлемента */
+.nav-list li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #1abc9c;
+  transition: width 0.3s ease;
+}
+
+.nav-list li:hover::after {
+  width: 100%;
+}
+
+/* Ключевые кадры появления */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
